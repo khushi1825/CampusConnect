@@ -1,2 +1,0 @@
-import ResourceCard from "../components/ResourceCard";
-export default function LearningResources({resources,onOpen}){return <section id="resources"><small>KEEP GROWING</small><h2>Picked for your learning</h2><div className="grid">{resources.map(r=><ResourceCard key={r.id} resource={r} onOpen={()=>onOpen(r)}/>)}</div></section>}
