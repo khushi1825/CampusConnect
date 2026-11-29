@@ -166,10 +166,18 @@ function Home() {
                   <span>{feature.number}</span>
                 </div>
                 <h3>{feature.title}</h3>
-                <p>{feature.description}</p>
-                <Link to="/register" className="feature-link">
-                  Explore feature <ArrowRight size={16} />
-                </Link>
+               <p>{feature.description}</p>
+
+<Link
+  to={
+    feature.title === "Events and Campus Updates"
+      ? "/events"
+      : "/register"
+  }
+  className="feature-link"
+>
+  Explore feature <ArrowRight size={16} />
+</Link>
               </article>
             );
           })}
