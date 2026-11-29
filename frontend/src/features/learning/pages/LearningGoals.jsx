@@ -1,2 +1,0 @@
-import GoalCard from "../components/GoalCard";
-export default function LearningGoals({goals,onAdd,onOpen,onProgress}){return <section id="goals"><div className="row"><div><small>YOUR PLAN</small><h2>Learning goals</h2><p>Small steps add up to big progress.</p></div><button onClick={onAdd}>＋ Add a goal</button></div><div className="grid">{goals.map(g=><GoalCard key={g.id} goal={g} onOpen={()=>onOpen(g)} onProgress={()=>onProgress(g.id)}/>)}</div></section>}
