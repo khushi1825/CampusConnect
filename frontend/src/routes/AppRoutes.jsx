@@ -11,6 +11,7 @@ import StudentDashboard from "../pages/StudentDashboard";
 import AlumniDashboard from "../pages/AlumniDashboard";
 import AdminDashboard from "../pages/AdminDashboard";
 import NotFound from "../pages/NotFound";
+import { EventsHome } from "../features/events";
 
 function ProtectedRoute() {
   const { isAuthenticated } = useAuth();
@@ -58,8 +59,11 @@ function AppRoutes() {
           <Route path="/placements" element={<FeaturePlaceholder title="Placement Intelligence Hub" />} />
           <Route path="/teams" element={<FeaturePlaceholder title="Smart Team Finder" />} />
           <Route path="/learning" element={<FeaturePlaceholder title="Peer Learning Circles" />} />
-          <Route path="/events" element={<FeaturePlaceholder title="Events and Campus Updates" />} />
-        </Route>
+    <Route
+    path="/events"
+    element={<EventsHome showAdmin={true} />}
+  />
+</Route>
       </Route>
 
       <Route path="*" element={<NotFound />} />
