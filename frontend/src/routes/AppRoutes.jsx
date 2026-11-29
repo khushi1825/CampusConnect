@@ -1,6 +1,8 @@
 
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { PlacementHome, PlacementDetails, SavedPlacements, InterviewExperiences, Mentorship
+} from "../features/placement";
 import PublicLayout from "../layouts/PublicLayout";
 import DashboardLayout from "../layouts/DashboardLayout";
 
@@ -12,6 +14,7 @@ import AlumniDashboard from "../pages/AlumniDashboard";
 import AdminDashboard from "../pages/AdminDashboard";
 import NotFound from "../pages/NotFound";
 import { EventsHome } from "../features/events";
+
 
 function ProtectedRoute() {
   const { isAuthenticated } = useAuth();
@@ -56,7 +59,12 @@ function AppRoutes() {
       <Route element={<ProtectedRoute />}>
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<DashboardRedirect />} />
-          <Route path="/placements" element={<FeaturePlaceholder title="Placement Intelligence Hub" />} />
+          <Route path="/dashboard/placement" element={<PlacementHome />} />
+          <Route path="/dashboard/placement/:id" element={<PlacementDetails />} />
+          <Route path="/dashboard/placement/saved" element={<SavedPlacements />} />
+          <Route path="/dashboard/placement/interviews" element={<InterviewExperiences />} />
+          <Route path="/dashboard/placement/mentorship" element={<Mentorship />} />
+          <Route path="/placements" element={<PlacementHome />} />
           <Route path="/teams" element={<FeaturePlaceholder title="Smart Team Finder" />} />
           <Route path="/learning" element={<FeaturePlaceholder title="Peer Learning Circles" />} />
     <Route
