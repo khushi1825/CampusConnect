@@ -1,0 +1,675 @@
+/* =====================================
+   PLACEMENT INTELLIGENCE HUB
+   Campus Connect - Khushi's Module
+===================================== */
+
+.plc-page {
+  width: 100%;
+  padding: 28px;
+  color: #1e293b;
+  min-height: 100%;
+}
+
+/* Welcome section */
+
+.plc-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(120deg, #102d50, #176b80);
+  color: white;
+  border-radius: 16px;
+  padding: 35px;
+  margin-bottom: 28px;
+}
+
+.plc-eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #a9d9e8;
+}
+
+.plc-welcome h1 {
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.plc-welcome p {
+  color: #d8e7f0;
+  max-width: 550px;
+  line-height: 1.7;
+}
+
+/* Statistics */
+
+.plc-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 35px;
+}
+
+.plc-stat-card {
+  background: white;
+  border: 1px solid #e8edf3;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.plc-stat-card p {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 7px;
+}
+
+.plc-stat-card h2 {
+  font-size: 25px;
+  color: #1e293b;
+}
+
+.plc-stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+
+.plc-stat-icon.blue {
+  background: #e7f0ff;
+  color: #2563eb;
+}
+
+.plc-stat-icon.green {
+  background: #e2f8ed;
+  color: #16a34a;
+}
+
+.plc-stat-icon.purple {
+  background: #f0eaff;
+  color: #7c3aed;
+}
+
+.plc-stat-icon.orange {
+  background: #fff0df;
+  color: #ea580c;
+}
+
+/* Section headings */
+
+.plc-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.plc-section-heading h2 {
+  font-size: 21px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.plc-section-heading p {
+  color: #64748b;
+  margin-top: 7px;
+  font-size: 14px;
+}
+
+/* Search and filters */
+
+.plc-filter {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.plc-search {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 0 15px;
+  min-height: 48px;
+  color: #64748b;
+}
+
+.plc-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.plc-filter-select {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid #e2e8f0;
+  background: white;
+  border-radius: 9px;
+  color: #64748b;
+}
+
+.plc-filter-select select {
+  border: none;
+  outline: none;
+  padding: 12px 0;
+  color: #334155;
+  background: transparent;
+  cursor: pointer;
+}
+
+.plc-listing-info {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 16px;
+}
+
+/* Placement cards */
+
+.plc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.plc-card {
+  background: white;
+  border: 1px solid #e5eaf0;
+  border-radius: 13px;
+  padding: 21px;
+  transition: 0.25s;
+}
+
+.plc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+  border-color: #b8dce5;
+}
+
+.plc-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 17px;
+}
+
+.plc-card-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.plc-save-btn {
+  background: #f8fafc;
+  border: none;
+  padding: 9px;
+  border-radius: 8px;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.plc-save-btn.saved {
+  color: #0e7490;
+  background: #e0f2fe;
+}
+
+.plc-card-company {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 7px;
+}
+
+.plc-card h3 {
+  font-size: 17px;
+  margin-bottom: 13px;
+  color: #1e293b;
+}
+
+.plc-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  color: #64748b;
+  font-size: 12px;
+  margin-bottom: 19px;
+}
+
+.plc-card-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.plc-card-package {
+  font-size: 19px;
+  font-weight: 700;
+  color: #0e7490;
+  margin-bottom: 18px;
+}
+
+.plc-card-package span {
+  font-size: 11px;
+  font-weight: 400;
+  color: #94a3b8;
+}
+
+.plc-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.plc-eligibility {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #eff6ff;
+  color: #2563eb;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.plc-eligibility-dot {
+  width: 7px;
+  height: 7px;
+  background: #16a34a;
+  border-radius: 50%;
+}
+
+.plc-status {
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.plc-status-closed {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.plc-card-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.plc-details-btn {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+/* General button compatibility */
+
+.plc-page .btn {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 17px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.plc-page .btn-primary {
+  background: #0e7490;
+  color: white;
+}
+
+.plc-page .btn-primary:hover {
+  background: #155e75;
+}
+
+.plc-page button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Detail page */
+
+.plc-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #0e7490;
+  text-decoration: none;
+  margin-bottom: 22px;
+  font-size: 14px;
+}
+
+.plc-detail-card {
+  background: white;
+  border: 1px solid #e5eaf0;
+  border-radius: 14px;
+  padding: 30px;
+}
+
+.plc-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.plc-detail-header h1 {
+  font-size: 25px;
+}
+
+.plc-detail-header p {
+  color: #64748b;
+  margin-top: 6px;
+}
+
+.plc-detail-header .plc-status {
+  margin-left: auto;
+}
+
+.plc-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid #e5eaf0;
+  border-bottom: 1px solid #e5eaf0;
+  margin-bottom: 25px;
+}
+
+.plc-detail-meta span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.plc-detail-meta svg {
+  width: 17px;
+}
+
+.plc-detail-card section {
+  margin: 26px 0;
+}
+
+.plc-detail-card section h2 {
+  font-size: 18px;
+  margin-bottom: 13px;
+}
+
+.plc-detail-card section p {
+  line-height: 1.7;
+  color: #64748b;
+}
+
+.plc-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 13px 0;
+}
+
+.plc-skills span {
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.plc-rounds {
+  padding-left: 23px;
+  color: #475569;
+  line-height: 2;
+  font-size: 14px;
+}
+
+.plc-demo-note {
+  padding: 15px;
+  border-radius: 9px;
+  background: #f0f9ff;
+  color: #075985;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 22px;
+}
+
+/* Empty states */
+
+.plc-empty {
+  background: white;
+  border: 1px dashed #cbd5e1;
+  padding: 55px 20px;
+  text-align: center;
+  border-radius: 13px;
+  color: #64748b;
+}
+
+.plc-empty h3 {
+  color: #334155;
+  margin: 12px 0;
+}
+
+/* Interview experiences */
+
+.experience-search {
+  margin-bottom: 25px;
+  max-width: 600px;
+}
+
+.plc-experience-list {
+  display: grid;
+  gap: 20px;
+}
+
+.plc-experience-card {
+  background: white;
+  border: 1px solid #e5eaf0;
+  border-radius: 13px;
+  padding: 24px;
+}
+
+.plc-experience-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.plc-experience-header h2 {
+  font-size: 20px;
+}
+
+.plc-experience-header p {
+  color: #64748b;
+  margin-top: 5px;
+}
+
+.plc-result {
+  height: fit-content;
+  background: #dcfce7;
+  color: #15803d;
+  padding: 7px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.plc-experience-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 19px 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.plc-experience-info span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.plc-experience-card h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.plc-advice {
+  background: #f0f9ff;
+  padding: 16px;
+  border-radius: 9px;
+  margin-top: 18px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #075985;
+}
+
+/* Mentorship */
+
+.plc-mentor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.plc-mentor-card {
+  background: white;
+  border: 1px solid #e5eaf0;
+  padding: 25px;
+  text-align: center;
+  border-radius: 13px;
+  transition: 0.2s;
+}
+
+.plc-mentor-card:hover {
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+}
+
+.plc-mentor-avatar {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 15px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #dff2f5;
+  color: #0e7490;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.plc-mentor-card h2 {
+  font-size: 18px;
+}
+
+.plc-mentor-card > p {
+  font-size: 13px;
+  color: #64748b;
+  margin: 8px 0 15px;
+}
+
+.plc-mentor-experience {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.plc-mentor-status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin: 15px 0;
+  color: #15803d;
+  font-size: 12px;
+}
+
+.plc-mentor-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .plc-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .plc-grid,
+  .plc-mentor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .plc-page {
+    padding: 16px;
+  }
+
+  .plc-welcome {
+    padding: 24px;
+  }
+
+  .plc-welcome h1 {
+    font-size: 23px;
+  }
+
+  .plc-stats,
+  .plc-grid,
+  .plc-mentor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .plc-filter {
+    flex-direction: column;
+  }
+
+  .plc-filter-select {
+    min-height: 48px;
+  }
+
+  .plc-detail-card {
+    padding: 18px;
+  }
+
+  .plc-detail-header h1 {
+    font-size: 20px;
+  }
+
+  .plc-experience-info {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

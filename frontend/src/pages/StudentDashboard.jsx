@@ -8,7 +8,8 @@ import {
   ArrowRight,
   Clock,
   Bell,
-  Sparkles
+  Sparkles,
+  GraduationCap
 } from "lucide-react";
 import PageHeader from "../components/PageHeader";
 import StatCard from "../components/StatCard";
