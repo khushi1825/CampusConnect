@@ -1,10 +1,8 @@
 
-import EventsHome from "./features/events/pages/EventsHome";
+import AppRoutes from "./routes/AppRoutes";
 
 function App() {
-  return (
-    <EventsHome showAdmin={true} />
-  );
+  return <AppRoutes />;
 }
 
 export default App;
