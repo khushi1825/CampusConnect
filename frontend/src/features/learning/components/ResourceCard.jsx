@@ -1,1 +1,0 @@
-export default function ResourceCard({resource,onOpen}){return <button className="resource card" onClick={onOpen}><span>▤</span><span><b>{resource.title}</b><small>{resource.type} · {resource.time}</small></span><span>↗</span></button>}

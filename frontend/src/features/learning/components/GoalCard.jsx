@@ -1,2 +1,0 @@
-import ProgressBar from "./ProgressBar";
-export default function GoalCard({goal,onOpen,onProgress}){const p=Math.round(goal.done/goal.total*100);return <article className="card"><small>{goal.category}</small><h3>{goal.title}</h3><p>{goal.done} of {goal.total} tasks <b>{p}%</b></p><ProgressBar value={p}/><footer><span>Target date: {goal.due}</span><span><button onClick={onProgress} disabled={goal.done>=goal.total}>{goal.done>=goal.total?"Complete":"Complete next task"}</button> <button onClick={onOpen}>Details ↗</button></span></footer></article>}
