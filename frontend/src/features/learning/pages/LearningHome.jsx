@@ -1,2 +1,78 @@
-import{useState}from"react";import{initialGoals,circles as seed,resources}from"../data/learningData";import LearningGoals from"./LearningGoals";import LearningCircles from"./LearningCircles";import LearningResources from"./LearningResources";import CircleDetails from"./CircleDetails";
-export default function LearningHome(){const[goals,setGoals]=useState(initialGoals),[groups,setGroups]=useState(seed),[active,setActive]=useState(null);const add=()=>{const title=prompt("What would you like to learn?");if(title?.trim())setGoals(g=>[{id:Date.now(),title,category:"Personal growth",due:"Set your pace",done:0,total:5},...g])};const progress=id=>setGoals(g=>g.map(x=>x.id===id?{...x,done:Math.min(x.total,x.done+1)}:x));const join=id=>setGroups(g=>g.map(c=>c.id===id?{...c,joined:!c.joined,members:c.members+(c.joined?-1:1)}:c));const open=x=>alert(x.title||x.name);return <div className="app"><aside><h2>✦ campus<span>connect</span></h2><p>WORKSPACE</p><a href="#">Overview</a><a href="#goals">◎ My learning</a><a href="#circles">♧ Learning circles</a><a href="#resources">▤ Resources</a><div className="mentor">✧ Keep your momentum<p>A little progress each day adds up.</p></div><p>Manya Sethi<br/>Student account</p></aside><main><header>Workspace　/　<b>My learning</b><span>MS</span></header><div className="content"><small>SUNDAY, NOVEMBER 29</small><div className="row"><div><h1>Good morning, Manya ✳</h1><p>You’re building something great. Keep that learning streak alive!</p></div><button onClick={add}>＋ Set a new goal</button></div><div className="stats"><div>Active goals<strong>{goals.length}</strong></div><div>Learning circles<strong>{groups.filter(c=>c.joined).length}</strong></div><div>Learning streak<strong>6 days ↗</strong></div><div>Tasks completed<strong>{goals.reduce((n,g)=>n+g.done,0)}</strong></div></div><div className="activity"><b>You’re showing up!</b><p>3.5 hours of focused learning this week.</p>Weekly rhythm　▂ ▅ ▃ ▆ ▄ █ ▃</div><LearningGoals goals={goals} onAdd={add} onOpen={open} onProgress={progress}/>{active?<CircleDetails circle={active} onBack={()=>setActive(null)} onJoin={()=>join(active.id)}/>:<LearningCircles circles={groups} onJoin={join} onOpen={setActive}/>}<LearningResources resources={resources} onOpen={open}/></div></main></div>}
+import { useState } from "react";
+import { initialGoals, circles as seed, resources } from "../data/learningData";
+import LearningGoals from "./LearningGoals";
+import LearningCircles from "./LearningCircles";
+import LearningResources from "./LearningResources";
+import CircleDetails from "./CircleDetails";
+
+function LearningHome() {
+  const [goals, setGoals] = useState(initialGoals);
+  const [groups, setGroups] = useState(seed);
+  const [activeCircle, setActiveCircle] = useState(null);
+
+  const addGoal = () => {
+    const title = window.prompt("What would you like to learn?");
+    if (title?.trim()) {
+      setGoals((current) => [
+        { id: Date.now(), title: title.trim(), category: "Personal growth", due: "Set your pace", done: 0, total: 5 },
+        ...current
+      ]);
+    }
+  };
+
+  const updateProgress = (id) => {
+    setGoals((current) => current.map((goal) =>
+      goal.id === id ? { ...goal, done: Math.min(goal.total, goal.done + 1) } : goal
+    ));
+  };
+
+  const toggleMembership = (id) => {
+    setGroups((current) => current.map((circle) =>
+      circle.id === id
+        ? { ...circle, joined: !circle.joined, members: circle.members + (circle.joined ? -1 : 1) }
+        : circle
+    ));
+  };
+
+  const showDetails = (item) => window.alert(item.title || item.name);
+  const completedTasks = goals.reduce((total, goal) => total + goal.done, 0);
+  const joinedCircles = groups.filter((circle) => circle.joined).length;
+
+  return (
+    <div className="learning-page">
+      <header className="learning-page-header">
+        <div>
+          <p className="learning-eyebrow">YOUR LEARNING SPACE</p>
+          <h1>Good morning, Manya <span aria-hidden="true">✳</span></h1>
+          <p className="learning-intro">You’re building something great. Keep that learning streak alive!</p>
+        </div>
+        <button className="learning-primary-button" onClick={addGoal}><span aria-hidden="true">＋</span> Set a new goal</button>
+      </header>
+
+      <section className="learning-stats" aria-label="Learning summary">
+        <article className="learning-stat-card"><span>Active goals</span><strong>{goals.length}</strong></article>
+        <article className="learning-stat-card"><span>Learning circles</span><strong>{joinedCircles}</strong></article>
+        <article className="learning-stat-card"><span>Learning streak</span><strong>6 days <span aria-hidden="true">↗</span></strong></article>
+        <article className="learning-stat-card"><span>Tasks completed</span><strong>{completedTasks}</strong></article>
+      </section>
+
+      <section className="learning-activity" aria-label="Weekly learning activity">
+        <div><strong>You’re showing up!</strong><p>3.5 hours of focused learning this week.</p></div>
+        <div className="learning-weekly-rhythm" aria-label="Weekly rhythm">
+          <span>Weekly rhythm</span>
+          <div aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /></div>
+        </div>
+      </section>
+
+      <LearningGoals goals={goals} onAdd={addGoal} onOpen={showDetails} onProgress={updateProgress} />
+      {activeCircle ? (
+        <CircleDetails circle={activeCircle} onBack={() => setActiveCircle(null)} onJoin={() => toggleMembership(activeCircle.id)} />
+      ) : (
+        <LearningCircles circles={groups} onJoin={toggleMembership} onOpen={setActiveCircle} />
+      )}
+      <LearningResources resources={resources} onOpen={showDetails} />
+    </div>
+  );
+}
+
+export default LearningHome;

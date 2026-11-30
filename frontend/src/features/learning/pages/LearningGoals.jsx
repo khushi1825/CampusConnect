@@ -1,2 +1,21 @@
 import GoalCard from "../components/GoalCard";
-export default function LearningGoals({goals,onAdd,onOpen,onProgress}){return <section id="goals"><div className="row"><div><small>YOUR PLAN</small><h2>Learning goals</h2><p>Small steps add up to big progress.</p></div><button onClick={onAdd}>＋ Add a goal</button></div><div className="grid">{goals.map(g=><GoalCard key={g.id} goal={g} onOpen={()=>onOpen(g)} onProgress={()=>onProgress(g.id)}/>)}</div></section>}
+
+function LearningGoals({ goals, onAdd, onOpen, onProgress }) {
+  return (
+    <section className="learning-section" id="goals">
+      <div className="learning-section-header">
+        <div>
+          <p className="learning-section-eyebrow">YOUR PLAN</p>
+          <h2>Learning goals</h2>
+          <p className="learning-section-description">Small steps add up to big progress.</p>
+        </div>
+        <button className="learning-secondary-button" onClick={onAdd}>＋ Add a goal</button>
+      </div>
+      <div className="learning-grid">
+        {goals.map((goal) => <GoalCard key={goal.id} goal={goal} onOpen={() => onOpen(goal)} onProgress={() => onProgress(goal.id)} />)}
+      </div>
+    </section>
+  );
+}
+
+export default LearningGoals;

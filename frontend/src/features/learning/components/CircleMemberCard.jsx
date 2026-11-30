@@ -1,1 +1,16 @@
-export default function CircleMemberCard({circle,onJoin,onOpen}){return <article className="card"><div className="row"><span className="badge">♧</span><small>{circle.topic}</small></div><h3>{circle.name}</h3><p>{circle.description}</p><small>♧ {circle.members}/{circle.max} members　·　◷ {circle.schedule}</small><footer><button onClick={onOpen}>View circle</button><button onClick={onJoin}>{circle.joined?"Joined":"Join circle"}</button></footer></article>}
+function CircleMemberCard({ circle, onJoin, onOpen }) {
+  return (
+    <article className="learning-card">
+      <div className="learning-circle-heading"><span className="learning-circle-icon" aria-hidden="true">♧</span><span className="learning-card-category">{circle.topic}</span></div>
+      <h3>{circle.name}</h3>
+      <p>{circle.description}</p>
+      <span className="learning-card-meta">{circle.members}/{circle.max} members · {circle.schedule}</span>
+      <div className="learning-card-footer"><div className="learning-card-footer-actions">
+        <button className="learning-secondary-button" onClick={onOpen}>View circle</button>
+        <button onClick={onJoin}>{circle.joined ? "Joined" : "Join circle"}</button>
+      </div></div>
+    </article>
+  );
+}
+
+export default CircleMemberCard;
