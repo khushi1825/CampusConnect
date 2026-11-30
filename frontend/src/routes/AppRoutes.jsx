@@ -32,6 +32,7 @@ import {
 } from "../features/placement";
 
 import { EventsHome } from "../features/events";
+import { LearningHome } from "../features/learning";
 
 function ProtectedRoute() {
   const { isAuthenticated } = useAuth();
@@ -47,21 +48,6 @@ function DashboardRedirect() {
   }
 
   return <StudentDashboard />;
-}
-
-function FeaturePlaceholder({ title }) {
-  return (
-    <div className="dashboard-page">
-      <div className="dashboard-panel feature-placeholder">
-        <span className="section-eyebrow">CAMPUS CONNECT MODULE</span>
-        <h2>{title}</h2>
-        <p>
-          This module is being developed by its assigned team member.
-          It will be available here after integration.
-        </p>
-      </div>
-    </div>
-  );
 }
 
 function AppRoutes() {
@@ -97,7 +83,7 @@ function AppRoutes() {
           </Route>
 
           {/* Other modules */}
-          <Route path="/learning" element={<FeaturePlaceholder title="Peer Learning Circles" />} />
+          <Route path="/learning" element={<LearningHome />} />
           <Route path="/events" element={<EventsHome showAdmin={true} />} />
         </Route>
       </Route>
