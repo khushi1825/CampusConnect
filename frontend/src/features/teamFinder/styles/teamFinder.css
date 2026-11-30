@@ -1710,3 +1710,33 @@
     flex-direction: column;
   }
 }
+/* ================================
+   TEAM FINDER - BLUE GRADIENT THEME
+================================ */
+/* Homepage hero - Soft blue gradient */
+.team-home-header {
+  background: linear-gradient(
+    120deg,
+    #1b3563 0%,
+    #254b7c 55%,
+    #356b9e 100%
+  );
+  border: 1px solid #456d9b;
+}
+
+.team-home-header h1 {
+  color: #ffffff;
+}
+
+.team-home-header p {
+  color: #e0eaf5;
+}
+
+.team-home-header .page-eyebrow {
+  color: #b8d8ff;
+}
+
+.team-home-header-icon {
+  background: rgba(255, 255, 255, 0.16);
+  color: #d5e8ff;
+}
