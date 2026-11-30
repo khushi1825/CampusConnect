@@ -1,8 +1,13 @@
 
-import { teams, myTeamIds, currentUser } from "../data/teamData";
+import { useNavigate } from "react-router-dom";
+import { useTeamFinder } from "../TeamFinderContext";
+import { myTeamIds, currentUser } from "../data/teamData";
 import "../styles/teamFinder.css";
 
-function MyTeams({ onViewDetails, onExploreTeams }) {
+function MyTeams() {
+  const navigate = useNavigate();
+  const { teams } = useTeamFinder();
+
   const myTeams = teams.filter(
     (team) =>
       myTeamIds.includes(team.id) ||
@@ -24,7 +29,7 @@ function MyTeams({ onViewDetails, onExploreTeams }) {
 
         <button
           className="my-teams-explore-btn"
-          onClick={onExploreTeams}
+          onClick={() => navigate("/teams")}
         >
           + Explore Teams
         </button>
@@ -106,7 +111,7 @@ function MyTeams({ onViewDetails, onExploreTeams }) {
                     </span>
 
                     <button
-                      onClick={() => onViewDetails?.(team.id)}
+                      onClick={() => navigate(`/teams/${team.id}`)}
                     >
                       View Team →
                     </button>
@@ -124,7 +129,7 @@ function MyTeams({ onViewDetails, onExploreTeams }) {
               who share your interests.
             </p>
 
-            <button onClick={onExploreTeams}>
+            <button onClick={() => navigate("/teams")}>
               Explore Teams
             </button>
           </div>

@@ -1,9 +1,13 @@
 
+import { useTeamFinder } from "../TeamFinderContext";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { categories, currentUser } from "../data/teamData";
 import "../styles/teamFinder.css";
 
-function CreateTeam({ onCreateTeam, onCancel }) {
+function CreateTeam() {
+  const navigate = useNavigate();
+  const { addTeam } = useTeamFinder();
   const [formData, setFormData] = useState({
     name: "",
     tagline: "",
@@ -93,14 +97,19 @@ function CreateTeam({ onCreateTeam, onCancel }) {
       createdAt: new Date().toISOString().split("T")[0],
     };
 
-    onCreateTeam?.(newTeam);
+   addTeam(newTeam);
+   navigate("/teams");
   };
 
   return (
     <div className="create-team-page">
-      <button className="back-button" onClick={onCancel}>
-        ← Back
-      </button>
+     <button
+  type="button"
+  className="back-button"
+  onClick={() => navigate("/teams")}
+>
+  ← Back
+</button>
 
       <div className="create-team-header">
         <span className="page-eyebrow">SMART TEAM FINDER</span>
@@ -286,13 +295,13 @@ function CreateTeam({ onCreateTeam, onCancel }) {
         {error && <p className="form-error">{error}</p>}
 
         <div className="create-team-actions">
-          <button
-            type="button"
-            className="btn-secondary"
-            onClick={onCancel}
-          >
-            Cancel
-          </button>
+         <button
+  type="button"
+  className="btn-secondary"
+  onClick={() => navigate("/teams")}
+>
+  Cancel
+</button>
 
           <button type="submit" className="btn-primary">
             Create Team

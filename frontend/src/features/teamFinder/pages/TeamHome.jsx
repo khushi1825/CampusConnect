@@ -1,14 +1,19 @@
 
+import { useTeamFinder } from "../TeamFinderContext";
+import { useNavigate } from "react-router-dom";
 import { useMemo, useState } from "react";
 
-import { teams, categories } from "../data/teamData";
+import { categories } from "../data/teamData";
 
 import TeamCard from "../components/TeamCard";
 import TeamFilter from "../components/TeamFilter";
 
 import "../styles/teamFinder.css";
 
-function TeamHome({ onViewDetails, onJoinTeam }) {
+function TeamHome() {
+  const navigate = useNavigate();
+  const { teams } = useTeamFinder();
+
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedSkill, setSelectedSkill] = useState("");
@@ -41,13 +46,17 @@ function TeamHome({ onViewDetails, onJoinTeam }) {
 
       return matchesSearch && matchesCategory && matchesSkill;
     });
-  }, [searchTerm, selectedCategory, selectedSkill]);
+  }, [teams, searchTerm, selectedCategory, selectedSkill]);
 
   return (
     <div className="team-home">
+
+      {/* Header */}
       <div className="team-home-header">
         <div>
-          <span className="page-eyebrow">CAMPUS CONNECT / TEAM FINDER</span>
+          <span className="page-eyebrow">
+            CAMPUS CONNECT / TEAM FINDER
+          </span>
 
           <h1>Find Your Dream Team</h1>
 
@@ -55,6 +64,13 @@ function TeamHome({ onViewDetails, onJoinTeam }) {
             Connect with talented students, discover exciting projects,
             and build something amazing together.
           </p>
+
+          <button
+            className="btn-primary"
+            onClick={() => navigate("/teams/create")}
+          >
+            + Create Team
+          </button>
         </div>
 
         <div className="team-home-header-icon">
@@ -62,6 +78,7 @@ function TeamHome({ onViewDetails, onJoinTeam }) {
         </div>
       </div>
 
+      {/* Overview */}
       <div className="team-overview">
         <div className="overview-item">
           <span className="overview-icon purple">◈</span>
@@ -96,6 +113,7 @@ function TeamHome({ onViewDetails, onJoinTeam }) {
         </div>
       </div>
 
+      {/* Explore Teams */}
       <section className="team-discovery-section">
         <div className="section-heading">
           <div>
@@ -124,8 +142,9 @@ function TeamHome({ onViewDetails, onJoinTeam }) {
               <TeamCard
                 key={team.id}
                 team={team}
-                onViewDetails={onViewDetails}
-                onJoinTeam={onJoinTeam}
+                onViewDetails={(teamId) =>
+                  navigate(`/teams/${teamId}`)
+                }
               />
             ))}
           </div>

@@ -1,35 +1,20 @@
 
 import { useState } from "react";
-import { joinRequests } from "../data/teamData";
+import { useTeamFinder } from "../TeamFinderContext";
 import JoinRequestCard from "../components/JoinRequestCard";
 import "../styles/teamFinder.css";
 
-function JoinRequests({ onAcceptRequest, onRejectRequest }) {
-  const [requests, setRequests] = useState(joinRequests);
+function JoinRequests() {
+  const { requests, acceptRequest, rejectRequest } = useTeamFinder();
+
   const [activeFilter, setActiveFilter] = useState("All");
 
   const handleAccept = (requestId) => {
-    setRequests((prev) =>
-      prev.map((request) =>
-        request.id === requestId
-          ? { ...request, status: "Accepted" }
-          : request
-      )
-    );
-
-    onAcceptRequest?.(requestId);
+    acceptRequest(requestId);
   };
 
   const handleReject = (requestId) => {
-    setRequests((prev) =>
-      prev.map((request) =>
-        request.id === requestId
-          ? { ...request, status: "Rejected" }
-          : request
-      )
-    );
-
-    onRejectRequest?.(requestId);
+    rejectRequest(requestId);
   };
 
   const pendingCount = requests.filter(

@@ -1,18 +1,27 @@
 
-import { teams } from "../data/teamData";
+import { useNavigate, useParams } from "react-router-dom";
+import { useTeamFinder } from "../TeamFinderContext";
+import { currentUser } from "../data/teamData";
 import MemberCard from "../components/MemberCard";
 import SkillTag from "../components/SkillTag";
 import "../styles/teamFinder.css";
 
-function TeamDetails({ teamId, onJoinTeam, onBack }) {
-  const team = teams.find((item) => item.id === teamId);
+function TeamDetails() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+
+  const { teams, requests, addJoinRequest } = useTeamFinder();
+
+  const team = teams.find((item) => item.id === id);
 
   if (!team) {
     return (
       <div className="team-details-empty">
         <h2>Team not found</h2>
         <p>The team you're looking for does not exist.</p>
-        <button onClick={onBack}>Go Back</button>
+        <button onClick={() => navigate("/teams")}>
+          Go Back
+        </button>
       </div>
     );
   }
@@ -22,9 +31,54 @@ function TeamDetails({ teamId, onJoinTeam, onBack }) {
     team.maxMembers - team.members.length
   );
 
+  const handleJoinTeam = () => {
+    if (team.ownerId === currentUser.id) {
+      alert("You cannot send a request to your own team.");
+      return;
+    }
+
+    if (
+      team.members.some((member) => member.id === currentUser.id)
+    ) {
+      alert("You are already a member of this team.");
+      return;
+    }
+
+    if (team.status !== "Recruiting" || availableSlots <= 0) {
+      alert("This team is not accepting new members.");
+      return;
+    }
+
+    const newRequest = {
+      id: `request-${Date.now()}`,
+      teamId: team.id,
+      teamName: team.name,
+      userId: currentUser.id,
+      userName: currentUser.name,
+      department: currentUser.department,
+      year: currentUser.year,
+      skills: currentUser.skills,
+      message:
+        "I would love to contribute to your project and become a part of your team.",
+      status: "Pending",
+      createdAt: new Date().toISOString().split("T")[0],
+    };
+
+    const success = addJoinRequest(newRequest);
+
+    if (success) {
+      alert("Your join request has been sent successfully!");
+    } else {
+      alert("You have already requested to join this team.");
+    }
+  };
+
   return (
     <div className="team-details-page">
-      <button className="back-button" onClick={onBack}>
+      <button
+        className="back-button"
+        onClick={() => navigate("/teams")}
+      >
         ← Back to Teams
       </button>
 
@@ -61,7 +115,9 @@ function TeamDetails({ teamId, onJoinTeam, onBack }) {
             <h2>Project Information</h2>
 
             <div className="project-info-box">
-              <span className="project-info-label">Current Project</span>
+              <span className="project-info-label">
+                Current Project
+              </span>
               <h3>{team.projectName}</h3>
               <p>
                 Collaborate with team members and contribute your
@@ -135,9 +191,14 @@ function TeamDetails({ teamId, onJoinTeam, onBack }) {
             <button
               className="details-join-button"
               disabled={
-                team.status !== "Recruiting" || availableSlots <= 0
+                team.status !== "Recruiting" ||
+                availableSlots <= 0 ||
+                team.ownerId === currentUser.id ||
+                team.members.some(
+                  (member) => member.id === currentUser.id
+                )
               }
-              onClick={() => onJoinTeam?.(team.id)}
+              onClick={handleJoinTeam}
             >
               Join This Team
             </button>

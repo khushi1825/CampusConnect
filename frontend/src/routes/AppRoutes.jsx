@@ -1,4 +1,5 @@
 
+import { TeamFinderProvider } from "../features/teamFinder/TeamFinderContext";
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import PublicLayout from "../layouts/PublicLayout";
@@ -11,6 +12,14 @@ import StudentDashboard from "../pages/StudentDashboard";
 import AlumniDashboard from "../pages/AlumniDashboard";
 import AdminDashboard from "../pages/AdminDashboard";
 import NotFound from "../pages/NotFound";
+
+import {
+  TeamHome,
+  TeamDetails,
+  CreateTeam,
+  MyTeams,
+  JoinRequests,
+} from "../features/teamFinder";
 
 function ProtectedRoute() {
   const { isAuthenticated } = useAuth();
@@ -56,7 +65,16 @@ function AppRoutes() {
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<DashboardRedirect />} />
           <Route path="/placements" element={<FeaturePlaceholder title="Placement Intelligence Hub" />} />
-          <Route path="/teams" element={<FeaturePlaceholder title="Smart Team Finder" />} />
+          <Route element={<TeamFinderProvider />}>
+  <Route path="teams">
+    <Route index element={<TeamHome />} />
+    <Route path="create" element={<CreateTeam />} />
+    <Route path="my-teams" element={<MyTeams />} />
+    <Route path="join-requests" element={<JoinRequests />} />
+    <Route path=":id" element={<TeamDetails />} />
+  </Route>
+</Route>
+      
           <Route path="/learning" element={<FeaturePlaceholder title="Peer Learning Circles" />} />
           <Route path="/events" element={<FeaturePlaceholder title="Events and Campus Updates" />} />
         </Route>
